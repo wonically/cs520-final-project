@@ -5,6 +5,11 @@
 set of popular skills?  
 **Status:** Results and analysis details not yet available in this repository.
 
+**Shared sample:** Use the 13,000 `file_sha` values in
+[`../data/sample_file_sha.txt`](../data/sample_file_sha.txt), with all repository
+occurrences for each ID. Follow [`../data/README.md`](../data/README.md) to
+obtain and verify the shared source data. Do not independently resample.
+
 This README is the collection point for the completed RQ1 analysis. Fill in the
 sections below from the actual analysis and outputs. Do not report estimates
 until they have been checked against the data and result tables.

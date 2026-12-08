@@ -5,6 +5,12 @@
 with different programming languages?  
 **Status:** Results and analysis details not yet available in this repository.
 
+**Shared sample:** Use the 13,000 `file_sha` values in
+[`../data/sample_file_sha.txt`](../data/sample_file_sha.txt), retaining every
+repository occurrence and its language metadata. Follow
+[`../data/README.md`](../data/README.md) to obtain and verify the shared source
+data. Do not independently resample.
+
 This README is the collection point for the completed RQ2 analysis. Fill it
 from the actual queries, tables, and figures; do not infer missing values.
 

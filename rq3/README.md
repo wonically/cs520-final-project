@@ -5,6 +5,11 @@
 language, or skill popularity) are most effective for predicting skill reuse?  
 **Status:** Completed on the GitSkills sample; not yet run on the full dataset.
 
+**Shared sample:** The authoritative 13,000-content manifest is
+[`../data/sample_file_sha.txt`](../data/sample_file_sha.txt). Use the same
+source snapshot and retain all occurrences for label construction; follow
+[`../data/README.md`](../data/README.md) for validation and source instructions.
+
 ## What we did
 
 We modeled one row per distinct skill content (`file_sha`), not one row per

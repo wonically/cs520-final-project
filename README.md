@@ -21,10 +21,15 @@ The project plan uses the GitSkills dataset and its sample repository:
 - [GitSkills dataset](https://huggingface.co/datasets/mvaccargiu/gitskills)
 - [GitSkills sample repository](https://github.com/giuseppedestefanis/gitskills-sample)
 
-The current RQ3 analysis is complete on a 13,000-distinct-content sample; it is
-not a result from the full dataset. Each RQ README records its own dataset scope,
-unit of analysis, definitions, and status. Do not combine figures or claims
-across different dataset versions without noting the difference.
+All three research questions use the same fixed set of 13,000 distinct skill
+contents. The authoritative list of their `file_sha` identifiers is
+[`data/sample_file_sha.txt`](data/sample_file_sha.txt); data source, selection,
+validation, and shared-dataset instructions are in [`data/README.md`](data/README.md).
+The list was exported from the sample used by RQ3, so this is a sample analysis,
+not a result from the full dataset. Each RQ may use its own appropriate unit
+and filters, but must start from this same ID list and retain all repository
+occurrences for each ID. Do not silently replace the manifest or combine results
+from different snapshots.
 
 ## Research questions
 
@@ -41,6 +46,9 @@ across different dataset versions without noting the difference.
 ```text
 cs520-final-project/
 ├── README.md
+├── data/
+│   ├── README.md
+│   └── sample_file_sha.txt
 ├── rq1/
 │   └── README.md
 ├── rq2/
