@@ -1,0 +1,425 @@
+{
+  "database_sha256": "683888c923a51952fb66f83f21351ed5bf1127ddddf380e517592ae27c367658",
+  "manifest_sha256": "2841631bd2206eb0fc4cf37a3c2be7b30ea2571b1fa791269f4b1ba50302e5ce",
+  "script_sha256": "0394ebf77a43458ea852b874e35c3e9c182e21bac7b8a587757bcd6ad1a70216",
+  "seed": 520,
+  "permutations": 999,
+  "scenarios": [
+    {
+      "analysis": "primary",
+      "removed_repos": 0,
+      "baseline_cross_touching_removed": 0,
+      "remaining_reused": 2854,
+      "cross": 1681,
+      "same": 520,
+      "uncertain": 653,
+      "cross_pct": 58.89979,
+      "upper_pct": 81.779958,
+      "null_mean_pct": 68.575303,
+      "null_p025_pct": 55.991591,
+      "null_p975_pct": 74.388577,
+      "delta_pp": -9.675513,
+      "exploratory_p": 0.128
+    },
+    {
+      "analysis": "remove_top_1",
+      "removed_repos": 1,
+      "baseline_cross_touching_removed": 877,
+      "remaining_reused": 2565,
+      "cross": 1247,
+      "same": 492,
+      "uncertain": 826,
+      "cross_pct": 48.615984,
+      "upper_pct": 80.818713,
+      "null_mean_pct": 60.51174,
+      "null_p025_pct": 55.945419,
+      "null_p975_pct": 64.407407,
+      "delta_pp": -11.895755,
+      "exploratory_p": 0.002
+    },
+    {
+      "analysis": "remove_top_5",
+      "removed_repos": 5,
+      "baseline_cross_touching_removed": 1229,
+      "remaining_reused": 1573,
+      "cross": 844,
+      "same": 531,
+      "uncertain": 198,
+      "cross_pct": 53.655435,
+      "upper_pct": 66.242848,
+      "null_mean_pct": 79.145452,
+      "null_p025_pct": 75.969485,
+      "null_p975_pct": 81.945327,
+      "delta_pp": -25.490016,
+      "exploratory_p": 0.002
+    },
+    {
+      "analysis": "remove_top_10",
+      "removed_repos": 10,
+      "baseline_cross_touching_removed": 1242,
+      "remaining_reused": 1405,
+      "cross": 736,
+      "same": 569,
+      "uncertain": 100,
+      "cross_pct": 52.384342,
+      "upper_pct": 59.501779,
+      "null_mean_pct": 82.611081,
+      "null_p025_pct": 79.562278,
+      "null_p975_pct": 85.409253,
+      "delta_pp": -30.226739,
+      "exploratory_p": 0.002
+    },
+    {
+      "analysis": "remove_top_20",
+      "removed_repos": 20,
+      "baseline_cross_touching_removed": 1265,
+      "remaining_reused": 1331,
+      "cross": 702,
+      "same": 532,
+      "uncertain": 97,
+      "cross_pct": 52.742299,
+      "upper_pct": 60.030053,
+      "null_mean_pct": 82.147361,
+      "null_p025_pct": 79.263711,
+      "null_p975_pct": 84.823441,
+      "delta_pp": -29.405062,
+      "exploratory_p": 0.002
+    },
+    {
+      "analysis": "exclude_degree_ge_10",
+      "removed_repos": 162,
+      "baseline_cross_touching_removed": 1357,
+      "remaining_reused": 1071,
+      "cross": 617,
+      "same": 381,
+      "uncertain": 73,
+      "cross_pct": 57.609711,
+      "upper_pct": 64.42577,
+      "null_mean_pct": 83.030556,
+      "null_p025_pct": 80.947712,
+      "null_p975_pct": 85.154062,
+      "delta_pp": -25.420846,
+      "exploratory_p": 0.002
+    },
+    {
+      "analysis": "exclude_degree_ge_50",
+      "removed_repos": 25,
+      "baseline_cross_touching_removed": 1273,
+      "remaining_reused": 1312,
+      "cross": 699,
+      "same": 518,
+      "uncertain": 95,
+      "cross_pct": 53.277439,
+      "upper_pct": 60.518293,
+      "null_mean_pct": 82.058888,
+      "null_p025_pct": 78.810976,
+      "null_p975_pct": 84.60747,
+      "delta_pp": -28.781449,
+      "exploratory_p": 0.002
+    }
+  ],
+  "pair_sensitivity": [
+    {
+      "analysis": "primary",
+      "language_a": "HTML",
+      "language_b": "Vue",
+      "shared_skills": 473,
+      "baseline_shared": 473,
+      "lost": 0
+    },
+    {
+      "analysis": "primary",
+      "language_a": "HTML",
+      "language_b": "Python",
+      "shared_skills": 510,
+      "baseline_shared": 510,
+      "lost": 0
+    },
+    {
+      "analysis": "primary",
+      "language_a": "Python",
+      "language_b": "TypeScript",
+      "shared_skills": 347,
+      "baseline_shared": 347,
+      "lost": 0
+    },
+    {
+      "analysis": "remove_top_1",
+      "language_a": "HTML",
+      "language_b": "Vue",
+      "shared_skills": 119,
+      "baseline_shared": 473,
+      "lost": 354
+    },
+    {
+      "analysis": "remove_top_1",
+      "language_a": "HTML",
+      "language_b": "Python",
+      "shared_skills": 210,
+      "baseline_shared": 510,
+      "lost": 300
+    },
+    {
+      "analysis": "remove_top_1",
+      "language_a": "Python",
+      "language_b": "TypeScript",
+      "shared_skills": 347,
+      "baseline_shared": 347,
+      "lost": 0
+    },
+    {
+      "analysis": "remove_top_5",
+      "language_a": "HTML",
+      "language_b": "Vue",
+      "shared_skills": 8,
+      "baseline_shared": 473,
+      "lost": 465
+    },
+    {
+      "analysis": "remove_top_5",
+      "language_a": "HTML",
+      "language_b": "Python",
+      "shared_skills": 199,
+      "baseline_shared": 510,
+      "lost": 311
+    },
+    {
+      "analysis": "remove_top_5",
+      "language_a": "Python",
+      "language_b": "TypeScript",
+      "shared_skills": 316,
+      "baseline_shared": 347,
+      "lost": 31
+    },
+    {
+      "analysis": "remove_top_10",
+      "language_a": "HTML",
+      "language_b": "Vue",
+      "shared_skills": 8,
+      "baseline_shared": 473,
+      "lost": 465
+    },
+    {
+      "analysis": "remove_top_10",
+      "language_a": "HTML",
+      "language_b": "Python",
+      "shared_skills": 128,
+      "baseline_shared": 510,
+      "lost": 382
+    },
+    {
+      "analysis": "remove_top_10",
+      "language_a": "Python",
+      "language_b": "TypeScript",
+      "shared_skills": 310,
+      "baseline_shared": 347,
+      "lost": 37
+    },
+    {
+      "analysis": "remove_top_20",
+      "language_a": "HTML",
+      "language_b": "Vue",
+      "shared_skills": 8,
+      "baseline_shared": 473,
+      "lost": 465
+    },
+    {
+      "analysis": "remove_top_20",
+      "language_a": "HTML",
+      "language_b": "Python",
+      "shared_skills": 127,
+      "baseline_shared": 510,
+      "lost": 383
+    },
+    {
+      "analysis": "remove_top_20",
+      "language_a": "Python",
+      "language_b": "TypeScript",
+      "shared_skills": 287,
+      "baseline_shared": 347,
+      "lost": 60
+    },
+    {
+      "analysis": "exclude_degree_ge_10",
+      "language_a": "HTML",
+      "language_b": "Vue",
+      "shared_skills": 8,
+      "baseline_shared": 473,
+      "lost": 465
+    },
+    {
+      "analysis": "exclude_degree_ge_10",
+      "language_a": "HTML",
+      "language_b": "Python",
+      "shared_skills": 107,
+      "baseline_shared": 510,
+      "lost": 403
+    },
+    {
+      "analysis": "exclude_degree_ge_10",
+      "language_a": "Python",
+      "language_b": "TypeScript",
+      "shared_skills": 251,
+      "baseline_shared": 347,
+      "lost": 96
+    },
+    {
+      "analysis": "exclude_degree_ge_50",
+      "language_a": "HTML",
+      "language_b": "Vue",
+      "shared_skills": 8,
+      "baseline_shared": 473,
+      "lost": 465
+    },
+    {
+      "analysis": "exclude_degree_ge_50",
+      "language_a": "HTML",
+      "language_b": "Python",
+      "shared_skills": 126,
+      "baseline_shared": 510,
+      "lost": 384
+    },
+    {
+      "analysis": "exclude_degree_ge_50",
+      "language_a": "Python",
+      "language_b": "TypeScript",
+      "shared_skills": 286,
+      "baseline_shared": 347,
+      "lost": 61
+    }
+  ],
+  "top_repositories": [
+    {
+      "repository": "majiayu000/claude-skill-registry-data",
+      "language": "HTML",
+      "sampled_contents": 1300,
+      "reused_contents": 1023,
+      "cross_contents": 877,
+      "cross_lost": 434,
+      "remaining_reused": 2565,
+      "remaining_cross_pct": 48.615984,
+      "html_vue_lost": 354,
+      "repository_review": "",
+      "review_evidence": ""
+    },
+    {
+      "repository": "diegosouzapw/awesome-omni-skill",
+      "language": null,
+      "sampled_contents": 1071,
+      "reused_contents": 1001,
+      "cross_contents": 682,
+      "cross_lost": 0,
+      "remaining_reused": 2586,
+      "remaining_cross_pct": 65.003867,
+      "html_vue_lost": 0,
+      "repository_review": "",
+      "review_evidence": ""
+    },
+    {
+      "repository": "MikeCheng1208/BattleTree",
+      "language": "Vue",
+      "sampled_contents": 813,
+      "reused_contents": 807,
+      "cross_contents": 620,
+      "cross_lost": 369,
+      "remaining_reused": 2678,
+      "remaining_cross_pct": 48.991785,
+      "html_vue_lost": 457,
+      "repository_review": "",
+      "review_evidence": ""
+    },
+    {
+      "repository": "gabrielmoreira/agent-skills-mirror",
+      "language": "Python",
+      "sampled_contents": 291,
+      "reused_contents": 282,
+      "cross_contents": 207,
+      "cross_lost": 86,
+      "remaining_reused": 2735,
+      "remaining_cross_pct": 58.318099,
+      "html_vue_lost": 0,
+      "repository_review": "",
+      "review_evidence": ""
+    },
+    {
+      "repository": "NeuralBlitz/ncx",
+      "language": null,
+      "sampled_contents": 287,
+      "reused_contents": 186,
+      "cross_contents": 0,
+      "cross_lost": 0,
+      "remaining_reused": 2668,
+      "remaining_cross_pct": 63.005997,
+      "html_vue_lost": 0,
+      "repository_review": "",
+      "review_evidence": ""
+    },
+    {
+      "repository": "David-Li0406/meta-skill-evloving",
+      "language": null,
+      "sampled_contents": 269,
+      "reused_contents": 210,
+      "cross_contents": 142,
+      "cross_lost": 0,
+      "remaining_reused": 2822,
+      "remaining_cross_pct": 59.567682,
+      "html_vue_lost": 0,
+      "repository_review": "",
+      "review_evidence": ""
+    },
+    {
+      "repository": "majiayu000/claude-skill-registry",
+      "language": "HTML",
+      "sampled_contents": 268,
+      "reused_contents": 244,
+      "cross_contents": 173,
+      "cross_lost": 9,
+      "remaining_reused": 2802,
+      "remaining_cross_pct": 59.671663,
+      "html_vue_lost": 4,
+      "repository_review": "",
+      "review_evidence": ""
+    },
+    {
+      "repository": "NeuralBlitz/buggy",
+      "language": "HTML",
+      "sampled_contents": 204,
+      "reused_contents": 186,
+      "cross_contents": 0,
+      "cross_lost": 0,
+      "remaining_reused": 2668,
+      "remaining_cross_pct": 63.005997,
+      "html_vue_lost": 0,
+      "repository_review": "",
+      "review_evidence": ""
+    },
+    {
+      "repository": "tools-only/X-Skills",
+      "language": "Python",
+      "sampled_contents": 164,
+      "reused_contents": 59,
+      "cross_contents": 55,
+      "cross_lost": 5,
+      "remaining_reused": 2849,
+      "remaining_cross_pct": 58.827659,
+      "html_vue_lost": 0,
+      "repository_review": "",
+      "review_evidence": ""
+    },
+    {
+      "repository": "Klotzkette/claude-fuer-deutsches-recht",
+      "language": "Python",
+      "sampled_contents": 145,
+      "reused_contents": 0,
+      "cross_contents": 0,
+      "cross_lost": 0,
+      "remaining_reused": 2854,
+      "remaining_cross_pct": 58.89979,
+      "html_vue_lost": 0,
+      "repository_review": "",
+      "review_evidence": ""
+    }
+  ],
+  "manual_review": "pending; reviewer must fill manual_review.csv",
+  "notes": "Degree is distinct sampled contents, not total repository size. Removal is exploratory, changes denominators and may change reuse eligibility. Repository names do not establish collection/mirror status. Sensitivity p-values are exploratory, not multiple confirmatory tests."
+}

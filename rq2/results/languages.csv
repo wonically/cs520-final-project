@@ -1,0 +1,65 @@
+language,sample_repositories,reused_skills_with_language,confirmed_cross_skills_with_language,cross_share_pct
+HTML,549,1379,1030,74.691806
+Python,3862,1340,965,72.014925
+Vue,38,824,637,77.305825
+TypeScript,2706,700,592,84.571429
+JavaScript,1186,361,317,87.811634
+Shell,876,212,202,95.283019
+Rust,311,112,102,91.071429
+Go,268,84,78,92.857143
+C#,207,64,55,85.9375
+Stata,3,47,47,100.0
+Dart,85,38,35,92.105263
+Jupyter Notebook,64,38,38,100.0
+Java,102,37,33,89.189189
+MDX,37,27,24,88.888889
+CSS,30,21,21,100.0
+PowerShell,97,21,20,95.238095
+Swift,53,20,19,95.0
+Lua,69,19,17,89.473684
+Kotlin,55,18,16,88.888889
+C++,61,17,15,88.235294
+PHP,61,17,15,88.235294
+TeX,42,15,14,93.333333
+Svelte,16,14,8,57.142857
+Astro,27,12,11,91.666667
+Nix,31,12,11,91.666667
+Ruby,26,11,11,100.0
+C,27,10,9,90.0
+GDScript,11,9,9,100.0
+Makefile,10,6,6,100.0
+Solidity,13,6,6,100.0
+Blade,8,5,5,100.0
+HCL,12,4,3,75.0
+Elixir,13,3,2,66.666667
+Go Template,12,3,3,100.0
+Markdown,6,3,3,100.0
+PLpgSQL,7,3,3,100.0
+QML,4,3,3,100.0
+Zig,6,3,3,100.0
+AutoHotkey,2,2,2,100.0
+GLSL,6,2,2,100.0
+Gherkin,4,2,1,50.0
+Handlebars,3,2,2,100.0
+Liquid,4,2,2,100.0
+SCSS,4,2,2,100.0
+1C Enterprise,3,1,1,100.0
+Batchfile,5,1,1,100.0
+Cairo,1,1,1,100.0
+Clojure,1,1,1,100.0
+Dockerfile,3,1,1,100.0
+FreeMarker,1,1,1,100.0
+Mojo,3,1,1,100.0
+Motoko,1,1,1,100.0
+OCaml,2,1,1,100.0
+Objective-J,1,1,1,100.0
+Pascal,2,1,1,100.0
+R,5,1,1,100.0
+RenderScript,1,1,1,100.0
+Roff,1,1,1,100.0
+ShaderLab,1,1,1,100.0
+Standard ML,1,1,1,100.0
+VHDL,1,1,1,100.0
+Vim Script,6,1,1,100.0
+Wolfram Language,1,1,1,100.0
+XSLT,1,1,1,100.0

@@ -1,0 +1,82 @@
+CS520 RQ2 — fixed shared sample results
+Source: GitSkills official SQLite sample
+Manifest sorted SHA256: 2841631bd2206eb0fc4cf37a3c2be7b30ea2571b1fa791269f4b1ba50302e5ce
+
+COVERAGE
+distinct_contents: 13000
+occurrences: 29786
+repositories: 11841
+distinct_content_repo_links: 23413
+duplicate_paths_beyond_one_per_content_repo: 6373
+unmatched_repository_metadata: 0
+repositories_missing_language: 728
+repository_missing_language_pct: 6.148129
+reused_content_repo_links: 13267
+reused_links_missing_language: 1709
+reused_skills_with_any_missing_language: 1461
+reused_skills_with_two_known_languages_and_different_known_owners: 1580
+reused_skills_with_multiple_known_owners: 2391
+audit_cases: 15
+audit_hash_matches: 15
+audit_hash_mismatches: 0
+audit_hash_unavailable: 0
+
+PRIMARY
+analysis: primary
+eligible_contents: 13000
+reused_skills: 2854
+cross: 1681
+same: 520
+uncertain: 653
+cross_all_pct: 58.89979
+same_all_pct: 18.220042
+uncertain_pct: 22.880168
+cross_upper_pct: 81.779958
+classified_skills: 2201
+classified_pct: 77.119832
+cross_classified_pct: 76.374375
+missing_link_pct: 12.881586
+
+SENSITIVITY
+primary: n=2854, cross=1681, same=520, uncertain=653, cross/all=58.89979%, bounds=[58.89979, 81.779958]%, cross/classified=76.374375%
+valid frontmatter + any exact SKILL.md (all links retained): n=2508, cross=1592, same=474, uncertain=442, cross/all=63.476874%, bounds=[63.476874, 81.100478]%, cross/classified=77.057115%
+valid frontmatter + exact SKILL.md links only: n=2489, cross=1571, same=476, uncertain=442, cross/all=63.117718%, bounds=[63.117718, 80.875854]%, cross/classified=76.746458%
+at least two known owners: n=2391, cross=1582, same=358, uncertain=451, cross/all=66.164785%, bounds=[66.164785, 85.027185]%, cross/classified=81.546392%
+complete language metadata among reused: n=1393, cross=873, same=520, uncertain=0, cross/all=62.670495%, bounds=[62.670495, 62.670495]%, cross/classified=62.670495%
+exclude repos with >= 10 distinct sampled contents: n=1071, cross=617, same=381, uncertain=73, cross/all=57.609711%, bounds=[57.609711, 64.42577]%, cross/classified=61.823647%
+exclude repos with >= 50 distinct sampled contents: n=1312, cross=699, same=518, uncertain=95, cross/all=53.277439%, bounds=[53.277439, 60.518293]%, cross/classified=57.436319%
+known non-fork repos only: n=2851, cross=1681, same=522, uncertain=648, cross/all=58.961768%, bounds=[58.961768, 81.690635]%, cross/classified=76.305039%
+
+REPOSITORY REACH
+2: n=1359, cross/all=32.818249%, uncertain=40.544518%
+3-4: n=916, cross/all=77.074236%, uncertain=9.934498%
+5-9: n=388, cross/all=88.402062%, uncertain=2.319588%
+10+: n=191, cross/all=97.382199%, uncertain=1.04712%
+
+LANGUAGE PAIRS (overlapping counts)
+HTML + Python: 510 shared, Jaccard=23.08737%
+HTML + Vue: 473 shared, Jaccard=27.34104%
+Python + TypeScript: 347 shared, Jaccard=20.496161%
+HTML + TypeScript: 286 shared, Jaccard=15.95092%
+Python + Vue: 251 shared, Jaccard=13.120753%
+JavaScript + Python: 199 shared, Jaccard=13.249001%
+JavaScript + TypeScript: 172 shared, Jaccard=19.347582%
+HTML + JavaScript: 137 shared, Jaccard=8.546475%
+TypeScript + Vue: 126 shared, Jaccard=9.012876%
+Python + Shell: 99 shared, Jaccard=6.813489%
+HTML + Shell: 94 shared, Jaccard=6.279225%
+Shell + TypeScript: 81 shared, Jaccard=9.747292%
+
+EXPLORATORY RANDOMIZATION BASELINE
+{'repo_count_group': 'all', 'reused_skills': 2854, 'observed_cross': 1681, 'observed_pct': 58.89979, 'null_mean_pct': 68.575303, 'null_p025_pct': 55.991591, 'null_p975_pct': 74.388577, 'observed_minus_null_pp': -9.675513, 'two_sided_mc_p': 0.128, 'permutations': 999, 'seed': 520, 'known_repos_shuffled': 5191}
+{'repo_count_group': '2', 'reused_skills': 1359, 'observed_cross': 446, 'observed_pct': 32.818249, 'null_mean_pct': 45.916188, 'null_p025_pct': 39.367182, 'null_p975_pct': 51.729213, 'observed_minus_null_pp': -13.09794, 'two_sided_mc_p': None, 'permutations': 999, 'seed': 520, 'known_repos_shuffled': 5191}
+{'repo_count_group': '3-4', 'reused_skills': 916, 'observed_cross': 706, 'observed_pct': 77.074236, 'null_mean_pct': 83.047895, 'null_p025_pct': 56.113537, 'null_p975_pct': 93.45524, 'observed_minus_null_pp': -5.973659, 'two_sided_mc_p': None, 'permutations': 999, 'seed': 520, 'known_repos_shuffled': 5191}
+{'repo_count_group': '5-9', 'reused_skills': 388, 'observed_cross': 343, 'observed_pct': 88.402062, 'null_mean_pct': 98.305006, 'null_p025_pct': 89.935567, 'null_p975_pct': 100.0, 'observed_minus_null_pp': -9.902944, 'two_sided_mc_p': None, 'permutations': 999, 'seed': 520, 'known_repos_shuffled': 5191}
+{'repo_count_group': '10+', 'reused_skills': 191, 'observed_cross': 186, 'observed_pct': 97.382199, 'null_mean_pct': 99.997904, 'null_p025_pct': 100.0, 'null_p975_pct': 100.0, 'observed_minus_null_pp': -2.615705, 'two_sided_mc_p': None, 'permutations': 999, 'seed': 520, 'known_repos_shuffled': 5191}
+
+VALIDATION: manifest membership, unique repo/path, one representative per content, and independent SQL classifications passed.
+Manual audit is pending. Verify source snapshot and occurrence completeness with team data README.
+Primary result is descriptive for a fixed sample; no population significance claim. Missing-data bounds are not confidence intervals.
+Randomization holds repository graph and missingness fixed and shuffles known labels among reused-skill repositories. Null is stylized; no causal inference or population generalization.
+Pair counts overlap and reflect language prevalence. Cross-owner evidence does not establish independent development or transfer.
+Matching content hashes measure identical file bytes, not bundled assets or actual usage.
