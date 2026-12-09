@@ -39,25 +39,38 @@ and verification instructions.
    language, or skill popularity) are most effective for predicting skill
    reuse?
 
+## Status
+
+| RQ | Owner | Status |
+|---|---|---|
+| RQ1 | Olive Do | Completed on full dataset |
+| RQ2 | Duc Anh Vu | Pending |
+| RQ3 | Wony Nguyen | Completed on full dataset |
+
 ## Repository layout
 
 ```text
 cs520-final-project/
 ├── README.md
 ├── data/
-│   └── README.md
+│   ├── README.md
+│   └── sample_file_sha.txt      # historical 13k sample, not the shared dataset
 ├── rq1/
-│   └── README.md
+│   ├── README.md
+│   ├── out/                     # figures and result tables
+│   └── src/
 ├── rq2/
 │   └── README.md
 └── rq3/
-    └── README.md
+    ├── README.md
+    ├── out/                     # figures and result tables
+    ├── requirements.txt
+    └── src/
 ```
 
 Keep each question's analysis, result tables, and figure files in its own
-folder. The initial commit intentionally contains documentation only; add
-analysis outputs and presentation assets as the team verifies and contributes
-them.
+folder. Do not commit the downloaded dataset or generated per-content tables;
+`data-full/` and `rq3/data/*.parquet` are git-ignored.
 
 ## Presentation and final-report checklist
 

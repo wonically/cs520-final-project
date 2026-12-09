@@ -1,0 +1,7 @@
+data-full/
+rq3/.venv/
+rq3/data/*.parquet
+rq3/logs/
+__pycache__/
+*.pyc
+.DS_Store

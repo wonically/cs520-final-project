@@ -1,0 +1,135 @@
+{
+  "n_contents": 1877981,
+  "n_reused": 306088,
+  "reuse_rate": 0.16298780445595562,
+  "auc_logistic": 0.6504872100765162,
+  "auc_random_forest": 0.922000093141865,
+  "holdout_auc": 0.9227873671085666,
+  "family_auc_drop": {
+    "A_description": {
+      "mean_auc_drop": 0.03718887880167708,
+      "std": 0.00028651201863963036,
+      "features": [
+        "description_len",
+        "description_words",
+        "has_description"
+      ]
+    },
+    "B_file_size": {
+      "mean_auc_drop": 0.03855073677890545,
+      "std": 0.0004205489707128492,
+      "features": [
+        "body_chars",
+        "sibling_bytes"
+      ]
+    },
+    "C_repo_language": {
+      "mean_auc_drop": 0.05273591154565741,
+      "std": 0.0003503459400902172,
+      "features": [
+        "language_group"
+      ]
+    },
+    "D_popularity": {
+      "mean_auc_drop": 0.055597163140864436,
+      "std": 0.00029765085201753465,
+      "features": [
+        "stars_log"
+      ]
+    },
+    "E_composition": {
+      "mean_auc_drop": 0.011822077678312504,
+      "std": 0.00012098078953430347,
+      "features": [
+        "has_scripts",
+        "has_references",
+        "sibling_count"
+      ]
+    },
+    "F_repo_context": {
+      "mean_auc_drop": 0.139294177391942,
+      "std": 0.0008789852467912305,
+      "features": [
+        "repo_age_months",
+        "frontmatter_valid",
+        "commit_count"
+      ]
+    },
+    "G_controls": {
+      "mean_auc_drop": 0.2672136819791927,
+      "std": 0.0009184079444930933,
+      "features": [
+        "host_repo_skill_count",
+        "host_repo_log_skill_count"
+      ]
+    }
+  },
+  "top_family": "F_repo_context",
+  "ranking": [
+    "F_repo_context",
+    "D_popularity",
+    "C_repo_language",
+    "B_file_size",
+    "A_description",
+    "E_composition"
+  ],
+  "control_auc_drop": 0.2672136819791927,
+  "sensitivity": {
+    "repos_with_le_50_skills": {
+      "n_contents": 988493,
+      "reuse_rate": 0.11186624487983222,
+      "auc_rf": 0.8114399945916476,
+      "holdout_auc": 0.8095814231038448,
+      "ranking": [
+        "F_repo_context",
+        "C_repo_language",
+        "B_file_size",
+        "D_popularity",
+        "A_description",
+        "E_composition"
+      ],
+      "top_family": "F_repo_context",
+      "family_auc_drop": {
+        "A_description": 0.0538,
+        "B_file_size": 0.0767,
+        "C_repo_language": 0.0773,
+        "D_popularity": 0.0563,
+        "E_composition": 0.0213,
+        "F_repo_context": 0.1645,
+        "G_controls": 0.0984
+      }
+    },
+    "repos_with_le_10_skills": {
+      "n_contents": 502765,
+      "reuse_rate": 0.09129115988583135,
+      "auc_rf": 0.7481734667265806,
+      "holdout_auc": 0.7482715884285241,
+      "ranking": [
+        "F_repo_context",
+        "B_file_size",
+        "C_repo_language",
+        "A_description",
+        "D_popularity",
+        "E_composition"
+      ],
+      "top_family": "F_repo_context",
+      "family_auc_drop": {
+        "A_description": 0.0472,
+        "B_file_size": 0.0662,
+        "C_repo_language": 0.0535,
+        "D_popularity": 0.0333,
+        "E_composition": 0.0205,
+        "F_repo_context": 0.1183,
+        "G_controls": 0.0435
+      }
+    }
+  },
+  "config": {
+    "n_folds": 3,
+    "n_trees": 200,
+    "perm_sample": 250000,
+    "perm_repeats": 10,
+    "sensitivity_trees": 100,
+    "seed": 42
+  }
+}
