@@ -1,0 +1,35 @@
+{
+  "dataset": {
+    "source": "https://huggingface.co/datasets/mvaccargiu/gitskills",
+    "collection_snapshot": "July 2026",
+    "artifact_shards": 31,
+    "repository_shards": 1,
+    "first_discovered_at": "2026-07-09T17:26:45.768703+00:00",
+    "last_discovered_at": "2026-07-20T22:08:11.065587+00:00"
+  },
+  "validation": {
+    "occurrence_rows": 3797117,
+    "distinct_contents": 1877981,
+    "represented_repositories": 282200,
+    "missing_file_sha": 0,
+    "missing_repository": 0,
+    "representative_rows": 1877981,
+    "duplicate_repo_paths": 0,
+    "repository_metadata_rows": 282200,
+    "distinct_repository_metadata_rows": 282200,
+    "repositories_missing_metadata": 0
+  },
+  "results": {
+    "distinct_contents": 1877981,
+    "singleton_contents": 1571893,
+    "singleton_share": 0.8370121955440444,
+    "reused_contents": 306088,
+    "reused_share": 0.16298780445595562,
+    "repository_presences": 3127142,
+    "reuse_appearances_beyond_first": 1249161,
+    "mean_repositories_per_content": 1.6651616816144572,
+    "median_repositories_per_content": 1.0,
+    "maximum_repositories_per_content": 951,
+    "gini_reuse_appearances_among_reused_contents": 0.6504894886655419
+  }
+}
