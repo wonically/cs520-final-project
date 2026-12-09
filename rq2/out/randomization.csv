@@ -1,0 +1,2 @@
+permutations,seed,known_repos,observed_pct,null_mean_pct,null_p025_pct,null_p975_pct,two_sided_mc_p
+9999,520,90078,50.62204333394318,72.96131611932788,68.65839235775333,76.26453830271033,0.0002

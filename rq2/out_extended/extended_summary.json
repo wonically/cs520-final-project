@@ -1,0 +1,159 @@
+{
+  "revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "primary": {
+    "analysis": "primary",
+    "reused": 306088,
+    "cross": 154948,
+    "same": 88697,
+    "uncertain": 62443,
+    "cross_pct": 50.62204333394318,
+    "same_pct": 28.977614280860408,
+    "uncertain_pct": 20.400342385196414,
+    "upper_pct": 71.02238571913959,
+    "cross_classified_pct": 63.59580537257075
+  },
+  "population_sensitivity": [
+    {
+      "analysis": "primary",
+      "reused": 306088,
+      "cross": 154948,
+      "same": 88697,
+      "uncertain": 62443,
+      "cross_pct": 50.62204333394318,
+      "same_pct": 28.977614280860408,
+      "uncertain_pct": 20.400342385196414,
+      "upper_pct": 71.02238571913959,
+      "cross_classified_pct": 63.59580537257075
+    },
+    {
+      "analysis": "multiple_known_owners",
+      "reused": 230355,
+      "cross": 138510,
+      "same": 61386,
+      "uncertain": 30459,
+      "cross_pct": 60.1289314319203,
+      "same_pct": 26.648433938920363,
+      "uncertain_pct": 13.22263462915934,
+      "upper_pct": 73.35156606107964,
+      "cross_classified_pct": 69.29103133629488
+    },
+    {
+      "analysis": "strict_content_representative_frontmatter_and_any_exact_filename",
+      "reused": 258809,
+      "cross": 145352,
+      "same": 81287,
+      "uncertain": 32170,
+      "cross_pct": 56.16187999644526,
+      "same_pct": 31.408104045840755,
+      "uncertain_pct": 12.430015957713989,
+      "upper_pct": 68.59189595415924,
+      "cross_classified_pct": 64.13371043818584
+    },
+    {
+      "analysis": "strict_occurrence_filename_and_frontmatter",
+      "reused": 1589,
+      "cross": 423,
+      "same": 1055,
+      "uncertain": 111,
+      "cross_pct": 26.620516047828822,
+      "same_pct": 66.39395846444305,
+      "uncertain_pct": 6.985525487728131,
+      "upper_pct": 33.606041535556955,
+      "cross_classified_pct": 28.619756427604873
+    },
+    {
+      "analysis": "known_nonfork_links",
+      "reused": 305747,
+      "cross": 154948,
+      "same": 89088,
+      "uncertain": 61711,
+      "cross_pct": 50.67850216028285,
+      "same_pct": 29.137816560751208,
+      "uncertain_pct": 20.183681278965942,
+      "upper_pct": 70.8621834392488,
+      "cross_classified_pct": 63.4939107344818
+    },
+    {
+      "analysis": "complete_language_metadata",
+      "reused": 215456,
+      "cross": 126759,
+      "same": 88697,
+      "uncertain": 0,
+      "cross_pct": 58.8328939551463,
+      "same_pct": 41.1671060448537,
+      "uncertain_pct": 0.0,
+      "upper_pct": 58.8328939551463,
+      "cross_classified_pct": 58.8328939551463
+    }
+  ],
+  "direct_cross_language_and_owner": 137817,
+  "removal_randomization": [
+    {
+      "analysis": "remove_top_1",
+      "reused": 278716,
+      "permutations": 999,
+      "seed": 520,
+      "known_repos": 88829,
+      "observed_pct": 46.06481149270225,
+      "null_mean_pct": 71.47773464131335,
+      "null_p025_pct": 68.47637021197205,
+      "null_p975_pct": 73.6614331434148,
+      "two_sided_mc_p": 0.002,
+      "elapsed_seconds": 12.129629999999906
+    },
+    {
+      "analysis": "remove_top_5",
+      "reused": 223994,
+      "permutations": 999,
+      "seed": 520,
+      "known_repos": 87696,
+      "observed_pct": 52.041126101592006,
+      "null_mean_pct": 82.54267419557561,
+      "null_p025_pct": 80.14828522192559,
+      "null_p975_pct": 84.47398144593159,
+      "two_sided_mc_p": 0.002,
+      "elapsed_seconds": 10.6362266000001
+    },
+    {
+      "analysis": "remove_top_10",
+      "reused": 218341,
+      "permutations": 999,
+      "seed": 520,
+      "known_repos": 86985,
+      "observed_pct": 50.66112182320315,
+      "null_mean_pct": 82.27283530410293,
+      "null_p025_pct": 79.77173320631489,
+      "null_p975_pct": 84.08129943528701,
+      "two_sided_mc_p": 0.002,
+      "elapsed_seconds": 10.583748000000014
+    },
+    {
+      "analysis": "remove_top_20",
+      "reused": 205555,
+      "permutations": 999,
+      "seed": 520,
+      "known_repos": 85934,
+      "observed_pct": 52.55868259103403,
+      "null_mean_pct": 83.17116172386052,
+      "null_p025_pct": 80.6692612682737,
+      "null_p975_pct": 84.9557539344701,
+      "two_sided_mc_p": 0.002,
+      "elapsed_seconds": 10.1043209999998
+    }
+  ],
+  "settings": {
+    "memory": "6GB",
+    "threads": 16,
+    "permutations": 999,
+    "seed": 520
+  },
+  "versions": {
+    "python": "3.12.10",
+    "duckdb": "2.0.1",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "script_sha256": "28bb4c639eda8e2c24fca5d055c244ba9e2cbe6e9926c12a8d7856142d2938fd",
+  "base_script_sha256": "dcabd8db5d89bb7abe0474d50c61d3ac02279bf9d50309e338229c5fa93d0aa4",
+  "elapsed_seconds": 46.29251280000017
+}
