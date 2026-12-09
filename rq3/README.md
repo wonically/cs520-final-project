@@ -3,19 +3,22 @@
 **Owner:** Wony Nguyen  
 **Question:** Which attributes (skill description, file size, repository
 language, or skill popularity) are most effective for predicting skill reuse?  
-**Status:** Completed on the GitSkills sample; not yet run on the full dataset.
+**Status:** Existing results are from an exploratory sample and must not be
+presented as final. Re-run the analysis on the full GitSkills dataset.
 
-**Shared sample:** The authoritative 13,000-content manifest is
-[`../data/sample_file_sha.txt`](../data/sample_file_sha.txt). Use the same
-source snapshot and retain all occurrences for label construction; follow
-[`../data/README.md`](../data/README.md) for validation and source instructions.
+**Shared dataset:** Use the full July 2026 GitSkills snapshot described in
+[`../data/README.md`](../data/README.md), with all 3,797,117 occurrence rows and
+1,877,981 distinct contents. Do not use the former 13,000-content sample for
+final results. Retain all occurrence records when calculating each content's
+reuse label.
 
 ## What we did
 
-We modeled one row per distinct skill content (`file_sha`), not one row per
-repository occurrence. The sample contains 13,000 distinct contents and 29,786
-occurrences across 11,841 repositories. We labeled a content as reused when it
-appeared in at least two distinct repositories:
+The intended full-dataset unit of analysis is one row per distinct skill
+content (`file_sha`), not one row per repository occurrence. Label a content as
+reused when it appears in at least two distinct repositories. The values below
+are retained only as exploratory sample results and are not final project
+results:
 
 | Outcome | Contents | Share |
 |---|---:|---:|
@@ -69,11 +72,13 @@ size control is shown separately from the attributes named in the RQ.
 | 5 | Repository language | 0.0372 | 0.0012 |
 | 6 | Composition (scripts, references, sibling count) | 0.0158 | 0.0005 |
 
-**Answer to RQ3:** Among the four attributes named in the question, description
+**Exploratory sample answer only:** Among the four attributes named in the question, description
 was the strongest predictor, followed closely by file size and popularity;
 repository language was weakest among those four. Composition was weaker still.
 Repository context and especially host-repository skill count carried more
-predictive signal than the skill-level attributes in this sample.
+predictive signal than the skill-level attributes in this sample. Recalculate
+all metrics and conclusions on the full dataset before answering RQ3 in the
+final presentation/report.
 
 The existing analysis report also describes short-description and
 host-repository-size patterns. Before using detailed per-feature odds ratios or
@@ -85,7 +90,7 @@ do not appear fully consistent.
 
 | Sample | Distinct contents | Reuse rate | Random-forest AUC | Strongest family |
 |---|---:|---:|---:|---|
-| Full sample | 13,000 | 22.0% | 0.829 | Repository context |
+| Exploratory sample | 13,000 | 22.0% | 0.829 | Repository context |
 | Host repos with at most 50 skills | 10,441 | 16.6% | 0.717 | Repository context |
 | Host repos with at most 10 skills | 9,491 | 15.9% | 0.679 | Repository context |
 
@@ -114,8 +119,8 @@ sample scope and denominator.
 
 ## Limitations
 
-- This is a sample analysis of 13,000 distinct contents, not a full-dataset
-  estimate.
+- All numerical results in this README are from a 13,000-content exploratory
+  sample and are not full-dataset estimates.
 - Reuse is observed from repository presence; the analysis does not observe
   when, why, or in which direction copying occurred.
 - Results are predictive/associational, not causal. Repository size, stars, and
@@ -127,9 +132,11 @@ sample scope and denominator.
 
 ## Reproduction
 
-The analysis currently lives in the separate local `rq3` working folder and is
-not included in this documentation-only starter commit. Its documented
-commands are:
+The existing analysis currently lives in the separate local `rq3` working
+folder and reads the sample SQLite database, so its outputs do not satisfy the
+full-dataset decision. Port/adapt the pipeline to the shared Parquet shards
+before reporting final RQ3 results. Record the full-data command and outputs
+here after validating them. The old sample-only commands are:
 
 ```bash
 cd rq3

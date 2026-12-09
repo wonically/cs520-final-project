@@ -3,13 +3,13 @@
 **Owner:** Duc Anh Vu  
 **Question:** How frequently are identical skills reused across repositories
 with different programming languages?  
-**Status:** Results and analysis details not yet available in this repository.
+**Status:** Results and analysis details not yet available in this repository;
+analyze the full GitSkills dataset.
 
-**Shared sample:** Use the 13,000 `file_sha` values in
-[`../data/sample_file_sha.txt`](../data/sample_file_sha.txt), retaining every
-repository occurrence and its language metadata. Follow
-[`../data/README.md`](../data/README.md) to obtain and verify the shared source
-data. Do not independently resample.
+**Shared dataset:** Use all source shards in the full July 2026 GitSkills
+snapshot described in [`../data/README.md`](../data/README.md). Do not use the
+13,000-content RQ3 sample or independently sample content IDs. Retain all
+occurrences and repository-language metadata from the shared snapshot.
 
 This README is the collection point for the completed RQ2 analysis. Fill it
 from the actual queries, tables, and figures; do not infer missing values.
@@ -18,8 +18,8 @@ from the actual queries, tables, and figures; do not infer missing values.
 
 Document enough detail for a teammate to explain and reproduce the analysis:
 
-- **Dataset and scope:** dataset/sample version, snapshot date, repositories
-  included, and any filters.
+- **Dataset and scope:** record the full July 2026 snapshot, shard validation,
+  repositories included, and any RQ-specific filters.
 - **Unit of analysis:** explain how identical skill contents were identified
   and how each content was linked to its repository occurrences.
 - **Reuse definition:** state whether the cross-language analysis is restricted
@@ -36,7 +36,8 @@ Document enough detail for a teammate to explain and reproduce the analysis:
 
 ## Results
 
-Add verified estimates and always give counts alongside percentages:
+Add verified full-dataset estimates and always give counts alongside
+percentages:
 
 - Reused skill contents analyzed: **pending**
 - Contents with known language metadata: **pending**
@@ -59,7 +60,9 @@ Add final images/tables here and link them with captions:
 - [ ] Language-pair heatmap or bar chart, only if cells have adequate counts.
 - [ ] Summary table of counts, shares, and missing-language handling.
 
-No RQ2 figure or result file has been supplied in the starter repository yet.
+No RQ2 figure or result file has been supplied in the repository yet. Report
+whether each count covers all reused contents or only contents with known
+language metadata.
 
 ## Interpretation and caveats
 
@@ -70,7 +73,6 @@ that a skill was intentionally transferred between language communities.
 
 ## Reproducibility and source files
 
-Record paths to the final analysis code, input-data instructions (do not commit
-large or restricted data without team approval), and generated outputs. Include
-the exact command and expected output filenames.
+Record paths to the final analysis code, the shared full-data input instructions,
+and generated outputs. Include exact commands and expected output filenames.
 

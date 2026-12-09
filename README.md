@@ -16,20 +16,18 @@ results, figures, reproducibility, and final deliverables.
 
 **Topic:** Skill reuse in GitHub repositories.
 
-The project plan uses the GitSkills dataset and its sample repository:
+The project uses the full GitSkills dataset:
 
 - [GitSkills dataset](https://huggingface.co/datasets/mvaccargiu/gitskills)
-- [GitSkills sample repository](https://github.com/giuseppedestefanis/gitskills-sample)
 
-All three research questions use the same fixed set of 13,000 distinct skill
-contents. The authoritative list of their `file_sha` identifiers is
-[`data/sample_file_sha.txt`](data/sample_file_sha.txt); data source, selection,
-validation, and shared-dataset instructions are in [`data/README.md`](data/README.md).
-The list was exported from the sample used by RQ3, so this is a sample analysis,
-not a result from the full dataset. Each RQ may use its own appropriate unit
-and filters, but must start from this same ID list and retain all repository
-occurrences for each ID. Do not silently replace the manifest or combine results
-from different snapshots.
+All three research questions use the same full July 2026 dataset snapshot,
+downloaded on December 9, 2026. It contains 3,797,117 file-occurrence rows,
+1,877,981 distinct `file_sha` contents, and 282,200 repositories. No content-ID
+sampling is applied. RQ-specific filters and analysis units may differ, but
+each analysis must use these same source shards and document its denominator.
+The source files are stored locally under `data-full/` and are not committed
+because of their size; see [`data/README.md`](data/README.md) for shared setup
+and verification instructions.
 
 ## Research questions
 
@@ -47,8 +45,7 @@ from different snapshots.
 cs520-final-project/
 ├── README.md
 ├── data/
-│   ├── README.md
-│   └── sample_file_sha.txt
+│   └── README.md
 ├── rq1/
 │   └── README.md
 ├── rq2/
@@ -67,8 +64,8 @@ them.
 ### Required project-wide material
 
 - [ ] One-sentence motivation and the definition of a “skill.”
-- [ ] Dataset citation, source URL, version/snapshot date, sample or full-data
-      scope, and any sampling method.
+- [ ] Dataset citation, source URL, version/snapshot date, full-data scope, and
+      any RQ-specific filters.
 - [ ] Data-cleaning and deduplication steps, including the identifier used to
       recognize identical skill contents.
 - [ ] A clear definition of reuse and the unit of analysis for every RQ.
