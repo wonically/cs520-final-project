@@ -1,0 +1,145 @@
+{
+  "scope": "pilot manifest",
+  "revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "coverage": {
+    "occurrences": 29786,
+    "contents": 13000,
+    "repositories": 11841,
+    "missing_keys": 0,
+    "duplicate_locations": 0,
+    "metadata_rows": 282200,
+    "duplicate_repo_metadata": 0,
+    "bad_representative_groups": 0,
+    "links": 23413,
+    "unmatched_repos": 0,
+    "reused": 2854,
+    "singleton_contents": 10146,
+    "missing_language_repos": 728,
+    "reused_links": 13267,
+    "reused_links_missing_language": 1709,
+    "reused_contents_with_missing_language": 1461
+  },
+  "primary": {
+    "analysis": "primary",
+    "reused": 2854,
+    "cross": 1681,
+    "same": 520,
+    "uncertain": 653,
+    "cross_pct": 58.89978976874562,
+    "same_pct": 18.220042046250875,
+    "uncertain_pct": 22.880168185003505,
+    "upper_pct": 81.77995795374912,
+    "cross_classified_pct": 76.37437528396184
+  },
+  "independent_sql_mismatches": 0,
+  "sensitivity": [
+    {
+      "analysis": "primary",
+      "reused": 2854,
+      "cross": 1681,
+      "same": 520,
+      "uncertain": 653,
+      "cross_pct": 58.89978976874562,
+      "same_pct": 18.220042046250875,
+      "uncertain_pct": 22.880168185003505,
+      "upper_pct": 81.77995795374912,
+      "cross_classified_pct": 76.37437528396184,
+      "removed_repos": 0
+    },
+    {
+      "analysis": "remove_top_1",
+      "reused": 2565,
+      "cross": 1247,
+      "same": 492,
+      "uncertain": 826,
+      "cross_pct": 48.61598440545809,
+      "same_pct": 19.181286549707604,
+      "uncertain_pct": 32.20272904483431,
+      "upper_pct": 80.81871345029239,
+      "cross_classified_pct": 71.70787809085681,
+      "removed_repos": 1
+    },
+    {
+      "analysis": "remove_top_5",
+      "reused": 1573,
+      "cross": 844,
+      "same": 531,
+      "uncertain": 198,
+      "cross_pct": 53.65543547361729,
+      "same_pct": 33.75715193897012,
+      "uncertain_pct": 12.587412587412587,
+      "upper_pct": 66.24284806102987,
+      "cross_classified_pct": 61.38181818181818,
+      "removed_repos": 5
+    },
+    {
+      "analysis": "remove_top_10",
+      "reused": 1405,
+      "cross": 736,
+      "same": 569,
+      "uncertain": 100,
+      "cross_pct": 52.38434163701068,
+      "same_pct": 40.49822064056939,
+      "uncertain_pct": 7.117437722419929,
+      "upper_pct": 59.50177935943061,
+      "cross_classified_pct": 56.39846743295019,
+      "removed_repos": 10
+    },
+    {
+      "analysis": "remove_top_20",
+      "reused": 1331,
+      "cross": 702,
+      "same": 532,
+      "uncertain": 97,
+      "cross_pct": 52.74229902329076,
+      "same_pct": 39.969947407963936,
+      "uncertain_pct": 7.2877535687453046,
+      "upper_pct": 60.030052592036064,
+      "cross_classified_pct": 56.88816855753647,
+      "removed_repos": 20
+    },
+    {
+      "analysis": "exclude_degree_ge_10",
+      "reused": 1071,
+      "cross": 617,
+      "same": 381,
+      "uncertain": 73,
+      "cross_pct": 57.60971055088702,
+      "same_pct": 35.57422969187675,
+      "uncertain_pct": 6.816059757236228,
+      "upper_pct": 64.42577030812325,
+      "cross_classified_pct": 61.82364729458918,
+      "removed_repos": 162
+    },
+    {
+      "analysis": "exclude_degree_ge_50",
+      "reused": 1312,
+      "cross": 699,
+      "same": 518,
+      "uncertain": 95,
+      "cross_pct": 53.27743902439025,
+      "same_pct": 39.48170731707317,
+      "uncertain_pct": 7.240853658536586,
+      "upper_pct": 60.51829268292683,
+      "cross_classified_pct": 57.43631881676253,
+      "removed_repos": 25
+    }
+  ],
+  "complete_metadata": [
+    {
+      "category": "cross",
+      "count": 873
+    },
+    {
+      "category": "same",
+      "count": 520
+    }
+  ],
+  "randomization": null,
+  "versions": {
+    "python": "3.12.10",
+    "duckdb": "2.0.1",
+    "numpy": "2.5.5"
+  },
+  "script_sha256": "dcabd8db5d89bb7abe0474d50c61d3ac02279bf9d50309e338229c5fa93d0aa4"
+}

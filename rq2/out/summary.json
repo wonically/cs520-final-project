@@ -1,0 +1,154 @@
+{
+  "scope": "full July 2026 snapshot",
+  "revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "coverage": {
+    "occurrences": 3797117,
+    "contents": 1877981,
+    "repositories": 282200,
+    "missing_keys": 0,
+    "duplicate_locations": 0,
+    "metadata_rows": 282200,
+    "duplicate_repo_metadata": 0,
+    "bad_representative_groups": 0,
+    "links": 3127142,
+    "unmatched_repos": 0,
+    "reused": 306088,
+    "singleton_contents": 1571893,
+    "missing_language_repos": 30116,
+    "reused_links": 1555249,
+    "reused_links_missing_language": 105024,
+    "reused_contents_with_missing_language": 90632
+  },
+  "primary": {
+    "analysis": "primary",
+    "reused": 306088,
+    "cross": 154948,
+    "same": 88697,
+    "uncertain": 62443,
+    "cross_pct": 50.62204333394318,
+    "same_pct": 28.977614280860408,
+    "uncertain_pct": 20.400342385196414,
+    "upper_pct": 71.02238571913959,
+    "cross_classified_pct": 63.59580537257075
+  },
+  "independent_sql_mismatches": 0,
+  "sensitivity": [
+    {
+      "analysis": "primary",
+      "reused": 306088,
+      "cross": 154948,
+      "same": 88697,
+      "uncertain": 62443,
+      "cross_pct": 50.62204333394318,
+      "same_pct": 28.977614280860408,
+      "uncertain_pct": 20.400342385196414,
+      "upper_pct": 71.02238571913959,
+      "cross_classified_pct": 63.59580537257075,
+      "removed_repos": 0
+    },
+    {
+      "analysis": "remove_top_1",
+      "reused": 278716,
+      "cross": 128390,
+      "same": 87468,
+      "uncertain": 62858,
+      "cross_pct": 46.06481149270225,
+      "same_pct": 31.382482527016748,
+      "uncertain_pct": 22.552705980281004,
+      "upper_pct": 68.61751747298325,
+      "cross_classified_pct": 59.47891669523483,
+      "removed_repos": 1
+    },
+    {
+      "analysis": "remove_top_5",
+      "reused": 223994,
+      "cross": 116569,
+      "same": 87953,
+      "uncertain": 19472,
+      "cross_pct": 52.041126101592006,
+      "same_pct": 39.265783904926025,
+      "uncertain_pct": 8.693089993481967,
+      "upper_pct": 60.734216095073975,
+      "cross_classified_pct": 56.99582441008791,
+      "removed_repos": 5
+    },
+    {
+      "analysis": "remove_top_10",
+      "reused": 218341,
+      "cross": 110614,
+      "same": 87785,
+      "uncertain": 19942,
+      "cross_pct": 50.66112182320315,
+      "same_pct": 40.20545843428399,
+      "uncertain_pct": 9.133419742512858,
+      "upper_pct": 59.79454156571601,
+      "cross_classified_pct": 55.75330520819158,
+      "removed_repos": 10
+    },
+    {
+      "analysis": "remove_top_20",
+      "reused": 205555,
+      "cross": 108037,
+      "same": 81372,
+      "uncertain": 16146,
+      "cross_pct": 52.55868259103403,
+      "same_pct": 39.58648536887937,
+      "uncertain_pct": 7.8548320400865945,
+      "upper_pct": 60.41351463112063,
+      "cross_classified_pct": 57.03900025869943,
+      "removed_repos": 20
+    },
+    {
+      "analysis": "exclude_degree_ge_10",
+      "reused": 31691,
+      "cross": 15376,
+      "same": 13542,
+      "uncertain": 2773,
+      "cross_pct": 48.51850683159257,
+      "same_pct": 42.731374838282164,
+      "uncertain_pct": 8.750118330125272,
+      "upper_pct": 57.268625161717836,
+      "cross_classified_pct": 53.17103534130991,
+      "removed_repos": 44032
+    },
+    {
+      "analysis": "exclude_degree_ge_50",
+      "reused": 86501,
+      "cross": 46024,
+      "same": 33719,
+      "uncertain": 6758,
+      "cross_pct": 53.20632131420446,
+      "same_pct": 38.98105224217061,
+      "uncertain_pct": 7.8126264436249295,
+      "upper_pct": 61.01894775782939,
+      "cross_classified_pct": 57.71541075705704,
+      "removed_repos": 6522
+    }
+  ],
+  "complete_metadata": [
+    {
+      "category": "cross",
+      "count": 126759
+    },
+    {
+      "category": "same",
+      "count": 88697
+    }
+  ],
+  "randomization": {
+    "permutations": 9999,
+    "seed": 520,
+    "known_repos": 90078,
+    "observed_pct": 50.62204333394318,
+    "null_mean_pct": 72.96131611932788,
+    "null_p025_pct": 68.65839235775333,
+    "null_p975_pct": 76.26453830271033,
+    "two_sided_mc_p": 0.0002
+  },
+  "versions": {
+    "python": "3.12.10",
+    "duckdb": "2.0.1",
+    "numpy": "2.5.5"
+  },
+  "script_sha256": "dcabd8db5d89bb7abe0474d50c61d3ac02279bf9d50309e338229c5fa93d0aa4"
+}
