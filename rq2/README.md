@@ -140,10 +140,11 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe rq2/rq2_full_extended.py --self-test
 .\.venv\Scripts\python.exe rq2/rq2_full_analysis.py --data data-full --out rq2/repro_primary --memory 8GB --threads 64 --permutations 9999 --seed 520
 .\.venv\Scripts\python.exe rq2/rq2_full_extended.py --data data-full --baseline rq2/repro_primary --out rq2/repro_extended --memory 6GB --threads 16 --permutations 999 --seed 520
-.\.venv\Scripts\python.exe rq2/rq2_full_analysis.py --data data-full --out rq2/repro_pilot --pilot-manifest data/sample_file_sha.txt --memory 6GB --threads 16 --permutations 0
 ```
 
-Use fresh output directories; scripts refuse to overwrite nonempty directories. `repro_primary` regenerates `out/`, `repro_extended` regenerates `out_extended/`, and `repro_pilot/summary.json` regenerates the pilot validation evidence (with potentially differing environment details). The pilot manifest is only for the last command. Machine-specific elapsed times and rendered image bytes may differ. The primary script saves descriptive results before randomization; require a completed summary and the expected draw count before treating a run as final.
+Use fresh output directories; scripts refuse to overwrite nonempty directories. `repro_primary` regenerates `out/` and `repro_extended` regenerates `out_extended/`. Machine-specific elapsed times and rendered image bytes may differ. The primary script saves descriptive results before randomization; require a completed summary and the expected draw count before treating a run as final.
+
+The optional pilot check (the `--pilot-manifest` flag) requires the historical 13,000-content content-ID manifest, which is not included in this repository. It reproduces the earlier sample validation only and is not needed to reproduce the reported full-dataset results.
 
 To reproduce the front-matter diagnostic, run the following SQL in DuckDB from the repository root:
 

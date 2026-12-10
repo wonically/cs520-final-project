@@ -44,7 +44,7 @@ and verification instructions.
 | RQ | Owner | Status |
 |---|---|---|
 | RQ1 | Olive Do | Completed on full dataset |
-| RQ2 | Duc Anh Vu | Pending |
+| RQ2 | Duc Anh Vu | Completed on full dataset |
 | RQ3 | Wony Nguyen | Completed on full dataset |
 
 ## Repository layout
@@ -53,19 +53,27 @@ and verification instructions.
 cs520-final-project/
 ├── README.md
 ├── data/
-│   ├── README.md
-│   └── sample_file_sha.txt      # historical 13k sample, not the shared dataset
+│   └── README.md                # shared dataset instructions
 ├── rq1/
 │   ├── README.md
 │   ├── out/                     # figures and result tables
-│   └── src/
+│   ├── requirements.txt
+│   └── src/rq1_analysis.py
 ├── rq2/
-│   └── README.md
+│   ├── README.md
+│   ├── out/                     # figures and result tables
+│   ├── out_extended/            # randomization and sensitivity runs
+│   ├── out_pilot_validation/    # pilot reproduction check
+│   ├── requirements.txt
+│   ├── rq2_full_analysis.py
+│   └── rq2_full_extended.py
 └── rq3/
     ├── README.md
     ├── out/                     # figures and result tables
     ├── requirements.txt
     └── src/
+        ├── prep_full.py
+        └── rq3_analysis.py
 ```
 
 Keep each question's analysis, result tables, and figure files in its own

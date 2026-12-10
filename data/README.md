@@ -37,5 +37,5 @@ record the actual input shards, filters, rows/contents/repositories included,
 and missing metadata handling. Do not mix the former sample results with
 full-dataset results.
 
-The former `sample_file_sha.txt` records the old exploratory RQ3 sample only;
-it is not the shared dataset selection and must not be used for final results.
+The former 13,000-content exploratory sample is not part of this repository and
+is not the shared dataset; do not use its results for final analyses.
