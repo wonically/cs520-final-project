@@ -5,3 +5,5 @@ rq3/logs/
 __pycache__/
 *.pyc
 .DS_Store
+rq1/.venv/
+rq2/.venv/
