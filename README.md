@@ -1,13 +1,13 @@
 # Skill Reuse in GitSkills — Replication Package
 
-Code, result tables, and figures for a study of how agent skills are reused
-across GitHub repositories. This repository is the replication package for the
-CS 520 final project; the written report and slide deck are submitted separately
-on Canvas.
+This repository contains the analysis code, result tables, and figures for a
+study of agent-skill reuse across GitHub repositories. It is the replication
+package for the CS 520 final project; the report and presentation slides are
+submitted separately through Canvas.
 
 **Team:** Olive Do (RQ1) · Duc Anh Vu (RQ2) · Wony Nguyen (RQ3)
 
-## What the study found
+## Study overview
 
 We analyzed the full July 2026 GitSkills snapshot: 3,797,117 file occurrences
 collapsing to 1,877,981 distinct byte-identical skill contents across 282,200
@@ -17,10 +17,10 @@ repositories.
 |---|---|
 | **RQ1.** Is reuse broadly distributed or concentrated? | Concentrated. 83.70% of contents appear in one repository; the top 5% of reused contents account for 48.19% of reuse appearances (Gini 0.650). |
 | **RQ2.** How often do identical skills cross programming languages? | 50.62% of reused contents appear in repositories with two or more known primary languages, below a randomized-label baseline of 72.96% (*p* = 0.0002). |
-| **RQ3.** Which attributes predict reuse? | None of the four named attributes strongly. Host-repository skill count, included as a control, has a permutation importance of 0.267 in AUC; the four attributes contribute 0.037–0.056 and their ranking is unstable. |
+| **RQ3.** Which attributes predict reuse? | Host-repository skill count, included separately as a control feature, ranks highest (mean AUC drop 0.267); the four named attributes have modest mean drops (0.037–0.056) and unstable rankings. |
 
-A one-page interpretation and the full threats-to-validity discussion are in the
-submitted report.
+The full methodology, interpretation, and threats to validity are presented in
+the project report.
 
 ## Dataset
 
@@ -29,10 +29,9 @@ submitted report.
 - **Revision:** `ebab17454a7c236f8f26b183567f1a126f42e3f8`
 - **Format:** Parquet — 31 artifact shards and 1 repository-metadata shard
 - **Scope:** 3,797,117 rows, 1,877,981 distinct `file_sha`, 282,200 repositories
-- **Sampling:** none; all shards are read for every analysis
 
-The data is about 6.5 GB and is not committed. Download the revision above and
-place it in this layout:
+The dataset is approximately 6.5 GB and is not included in this repository.
+Download the specified revision and arrange the files as follows:
 
 ```text
 data-full/
@@ -40,9 +39,12 @@ data-full/
 └── repos/part-00000.parquet
 ```
 
-For example:
+The download command requires `huggingface_hub`, pinned in
+`rq2/requirements.txt`. Create the RQ2 environment first (see the Environment
+section), then run:
 
-```python
+```bash
+rq2/.venv/bin/python - <<'PY'
 from huggingface_hub import snapshot_download
 
 snapshot_download(
@@ -52,18 +54,18 @@ snapshot_download(
     local_dir="data-full",
     allow_patterns=["artifacts/*", "repos/*"],
 )
+PY
 ```
 
-Adjust `allow_patterns` if the dataset card names its top-level directories
-differently, then record the revision so RQ2 can stamp it into its summary:
+Record the revision for the RQ2 summary:
 
 ```bash
 printf '%s\n' ebab17454a7c236f8f26b183567f1a126f42e3f8 > data-full/revision.txt
 ```
 
-The RQ1, RQ2, and RQ3 preparation scripts validate the 31+1 shard layout before
-doing any work, so a partial download fails immediately rather than silently
-producing wrong numbers.
+The analysis and preparation scripts check for 31 artifact shards and one
+repository shard before processing. An incomplete download therefore fails
+rather than producing partial results.
 
 ### Verifying the download
 
@@ -76,8 +78,8 @@ shasum -a 256 data-full/artifacts/*.parquet data-full/repos/*.parquet
 
 ## Environment
 
-Python 3.12. RQ1 and RQ2/RQ3 pin different DuckDB versions, so use one
-environment per question instead of a single shared one.
+Use Python 3.12 and a separate environment for each research question. RQ1 pins
+DuckDB 1.5.6; RQ2 and RQ3 pin DuckDB 2.0.1.
 
 ```bash
 python3 -m venv rq1/.venv && rq1/.venv/bin/python -m pip install -r rq1/requirements.txt
@@ -97,7 +99,7 @@ rq1/.venv/bin/python rq1/src/rq1_analysis.py
 ```
 
 Reads all 32 Parquet files, validates identifiers and representative rows, and
-rewrites `rq1/out/`. Timing is dominated by the full scan of the dataset.
+writes results to `rq1/out/`. Runtime is dominated by the full dataset scan.
 
 | Output | Contents |
 |---|---|
@@ -109,15 +111,15 @@ rewrites `rq1/out/`. Timing is dominated by the full scan of the dataset.
 | `rq1/out/fig_reuse_frequency.png` | log–log frequency plot |
 | `rq1/out/fig_reuse_concentration.png` | cumulative concentration curve |
 
-A correct run reports 1,877,981 distinct contents, 1,571,893 singletons,
-306,088 reused contents, 1,249,161 reuse appearances, and a maximum of 951
-repositories.
+Verify the run against these population totals: 1,877,981 distinct contents,
+1,571,893 singletons, 306,088 reused contents, 1,249,161 reuse appearances, and
+a maximum reach of 951 repositories.
 
 ### RQ2 — cross-language reuse
 
-Both scripts refuse to write into a non-empty output directory, so point them at
-fresh directories and compare against the committed `rq2/out/` and
-`rq2/out_extended/`.
+Both scripts protect existing results by refusing to write into non-empty output
+directories. Use fresh destinations for reproduction, then compare them with
+the committed `rq2/out/` and `rq2/out_extended/`.
 
 ```bash
 # optional implementation self-checks (no data needed)
@@ -135,9 +137,10 @@ rq2/.venv/bin/python rq2/rq2_full_extended.py \
   --memory 6GB --threads 16 --permutations 999 --seed 520
 ```
 
-`--memory` and `--threads` were the recorded run settings (8 GB / 64 threads and
-6 GB / 16 threads); lower them on smaller machines. The recorded wall-clock was
-about 127 s for the baseline and 46 s for the extended run.
+The recorded settings were 8 GB / 64 threads for the baseline and 6 GB / 16
+threads for the extended run. Reduce these limits on machines with fewer
+resources. On the recorded system, runtimes were approximately 127 seconds and
+46 seconds, respectively.
 
 | Output | Contents |
 |---|---|
@@ -150,16 +153,17 @@ about 127 s for the baseline and 46 s for the extended run.
 | `rq2/out_extended/population_sensitivity.csv`, `pair_sensitivity.csv` | population variants and pair-level sensitivity |
 | `rq2/out_extended/removal_randomization.csv`, `randomization_distribution.png` | removal null tests and the null histogram |
 
-Expected headline values: 154,948 cross-language (50.62%), 88,697 same-language
-(28.98%), 62,443 uncertain (20.40%), null mean 72.96%, *p* = 0.0002.
+Expected classification: 154,948 cross-language contents (50.62%), 88,697
+same-language contents (28.98%), and 62,443 uncertain contents (20.40%). The
+randomized baseline mean is 72.96% (*p* = 0.0002).
 
-The Monte Carlo *p*-value is floored at 0.0002 for 9,999 draws; it is a
-resolution limit, not an exact probability.
+With 9,999 draws, the two-sided Monte Carlo *p*-value has a minimum attainable
+value of 0.0002. This is a simulation-resolution limit, not an exact probability.
 
-`rq2/out_pilot_validation/summary.json` is retained evidence from a 13,000-hash
-SQLite implementation that agreed with the DuckDB pipeline. The manifest used for
-that check is not distributed here, so the pilot is not re-runnable from this
-repository; it is documentation of implementation validation, not a result.
+`rq2/out_pilot_validation/summary.json` records agreement between an earlier
+SQLite prototype and the DuckDB implementation on a 13,000-hash pilot. Its
+manifest is not included, so the pilot cannot be reproduced from this repository;
+these files document implementation validation and are not study results.
 
 ### RQ3 — predictors of reuse
 
@@ -171,9 +175,10 @@ rq3/.venv/bin/python rq3/src/prep_full.py
 rq3/.venv/bin/python rq3/src/rq3_analysis.py
 ```
 
-`prep_full.py` validates the 31+1 shard layout, row counts, representative-row
-uniqueness, and duplicate locations before writing anything. The prepared table
-is git-ignored; only code, figures, and result tables are committed.
+Before writing the content-level table, `prep_full.py` validates the 31+1 shard
+layout, row counts, representative-row uniqueness, and duplicate locations. The
+prepared Parquet file is git-ignored; the repository contains the analysis code,
+figures, and result tables.
 
 `rq3_analysis.py --stats-only` regenerates descriptive statistics and figures
 without fitting models. `--figures-only` re-renders figures from the prepared
@@ -191,16 +196,17 @@ table.
 | `rq3/out/fig_family_importance.png` | permutation importance by family |
 | `rq3/out/fig_reuse_by_*.png` | descriptive reuse rates by group |
 
-Expected headline values: out-of-fold AUC 0.6505 (logistic) and 0.9220 (forest);
-family AUC drops of 0.2672 (host-repository skill count, control), 0.1393
-(repository context), 0.0556 (popularity), 0.0527 (repository language), 0.0386
-(file size), 0.0372 (description), and 0.0118 (composition).
+Expected out-of-fold AUCs are 0.6505 for logistic regression and 0.9220 for
+the random forest. Mean family-level AUC drops are 0.2672 for host-repository
+skill count (control), 0.1393 for repository context, 0.0556 for popularity,
+0.0527 for repository language, 0.0386 for file size, 0.0372 for description,
+and 0.0118 for composition.
 
 ## Where each reported number comes from
 
 | Report item | Source |
 |---|---|
-| Table 1 (population), Table 2 (data points) | `rq1/out/summary.json`; `rq2/out/summary.json` |
+| Table 1 (population), Table 2 (data points) | `rq1/out/summary.json`; `rq2/out/summary.json`; `rq3/out/rq3_results.json` |
 | Table 4 (reuse thresholds) | `rq1/out/reuse_thresholds.csv` |
 | Table 5 (concentration) | `rq1/out/concentration.csv` |
 | Table 6 (language classification) | `rq2/out/classification.csv` |
@@ -227,20 +233,18 @@ Table 3 in the report lists predictor families; it is defined in
   either cross- or same-language reuse.
 - **Permutation importance.** The mean drop in out-of-fold AUC after shuffling
   every feature in a family, over 10 shuffles on 250,000 held-out rows.
-- **Control.** Host-repository skill count is a feature of the hosting
-  repository, not of a content's copy count, so it does not encode the label.
-  It is included to benchmark the four attributes and is reported separately.
+- **Control feature.** Host-repository skill count varies across observations;
+  it is not held constant. It describes the hosting repository, not a content's
+  copy count, and is included to compare repository scale with the four named
+  attributes. Its importance is reported separately.
 
 ## Reproduction notes
 
-- Randomization uses seed 520. Given the same DuckDB version, the draws and
-  *p*-value reproduce exactly; floating-point and rendering differences across
-  versions can change non-headline decimals and PNG bytes.
+- Randomization uses seed 520. Reproducing the same draws requires the same
+  pinned dependencies and seed. Small floating-point or rendering differences
+  can affect non-headline decimals and PNG bytes.
 - Output directories are never overwritten in place by RQ2, by design. Delete a
   scratch directory if you want to rerun into the same path.
-- RQ1 points `MPLCONFIGDIR` at a temporary directory, so a read-only home
-  directory does not break plotting. RQ2 and RQ3 rely on the default matplotlib
-  cache location.
 - Reported timings are from the recorded machine and will differ elsewhere.
 
 ## Repository layout
@@ -270,8 +274,8 @@ Table 3 in the report lists predictor families; it is defined in
     └── out/                        tables and figures
 ```
 
-Each `rq*/README.md` documents that question's method, full result set,
-sensitivity analyses, and limitations in more detail than this file.
+The README in each `rq1/`, `rq2/`, and `rq3/` directory provides further detail
+on its question's methods, results, sensitivity analyses, and limitations.
 
 ## Not included
 
@@ -280,4 +284,4 @@ sensitivity analyses, and limitations in more detail than this file.
   which `rq3/src/prep_full.py` rebuilds.
 - Virtual environments and Python caches.
 
-If you cannot access this repository, contact any team member.
+For questions about access or reproduction, contact the project team.
