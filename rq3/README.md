@@ -22,9 +22,8 @@ weakest overall (0.0118). Two non-skill factors dominate: host-repository
 context such as repo age and front-matter validity (**0.1393**) and, above all,
 how many skills the hosting repository ships (**0.2672**, used as a control).
 In other words, **where a skill lives predicts reuse far better than what the
-skill contains**. This reverses the exploratory sample's ordering, in which
-description ranked first — the sample was not representative, which is why the
-full-data re-run was necessary.
+skill contains**. In the full-data results, description has the weakest
+predictive signal among the four named attributes.
 
 ---
 
@@ -93,10 +92,10 @@ repository presence, so a repository cannot inflate its own reuse count.
 - Sensitivity analyses exclude repositories hosting more than 50 and more than
   10 skills.
 
-Full-data compute was scaled down from the exploratory sample (5 folds/500 trees
-→ 3 folds/200 trees; sensitivity runs use 100 trees; permutation importance on a
-250k held-out subsample). This is recorded in `rq3_results.json` under
-`config`.
+Full-data fitting used 3 folds and 200 trees to keep computation tractable at
+1.88 million rows. Sensitivity runs use 100 trees, and permutation importance is
+measured on a 250,000-row held-out sample. These settings are recorded in
+`rq3_results.json` under `config`.
 
 ---
 
@@ -278,24 +277,9 @@ among the four would overstate the evidence.
 
 ---
 
-## 5. What changed from the exploratory sample
-
-| Aspect | Sample (13,000) | Full dataset |
-|---|---|---|
-| Reuse rate | 22.0% | 16.30% |
-| RF AUC | 0.829 | 0.922 |
-| Strongest attribute family | Repo context | Repo context |
-| Rank of the four named attributes | description > size > popularity > language | popularity > language > size > description |
-| Description effect | Strongest of the four | Weakest of the four |
-| Host-repo control AUC drop | 0.136 | 0.267 |
-
-The exploratory sample over-represented small repositories and consequently
-overstated description and file size while understating host-repository
-structure. **The sample results must not be quoted in the final report.**
-
 ---
 
-## 6. Figures and result files
+## 5. Figures and result files
 
 | File | Contents |
 |---|---|
@@ -317,7 +301,7 @@ structure. **The sample results must not be quoted in the final report.**
 
 ---
 
-## 7. Limitations
+## 6. Limitations
 
 - **Observational snapshot (July 2026).** Reuse is observed as co-presence, not
   as a copying event; direction and timing are unknown.
@@ -342,7 +326,7 @@ structure. **The sample results must not be quoted in the final report.**
 
 ---
 
-## 8. Reproduction
+## 7. Reproduction
 
 ```bash
 # environment

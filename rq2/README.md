@@ -100,7 +100,7 @@ Rank repositories by number of distinct contents in the original population (tie
 | Exclude degree >=10 | 31,691 | 15,376 | 48.52% | — | — |
 | Exclude degree >=50 | 86,501 | 46,024 | 53.21% | — | — |
 
-The four removal null tests use 999 draws each (seed 520), reconstructing the participating repository set. These are exploratory related sensitivity tests, not independent replications. Cross-language reuse remains common; a strict majority is not robust to repository inclusion. The observed rate remains below the null expectation in each tested removal configuration. See [repository_sensitivity.csv](out/repository_sensitivity.csv), [top_repositories.csv](out/top_repositories.csv) and [removal_randomization.csv](out_extended/removal_randomization.csv).
+The four removal null tests use 999 draws each (seed 520), reconstructing the participating repository set. These are exploratory, related sensitivity tests, not independent replications. Cross-language reuse remains common; a strict majority is not robust to repository inclusion. The observed rate remains below the null expectation in each tested removal configuration. See [repository_sensitivity.csv](out/repository_sensitivity.csv), [top_repositories.csv](out/top_repositories.csv) and [removal_randomization.csv](out_extended/removal_randomization.csv).
 
 ![Repository concentration](out/repository_sensitivity.png)
 
@@ -119,9 +119,7 @@ The four removal null tests use 999 draws each (seed 520), reconstructing the pa
 
 The raw occurrence-level filter requiring `filename = 'SKILL.md' AND frontmatter_valid = 1` yields 423/1,589 (26.62%). It is retained in [population_sensitivity.csv](out_extended/population_sensitivity.csv) as a diagnostic, not a comparable estimate: front-matter availability is strongly tied to representative status. All 1,877,981 representative rows have this metadata, versus only 2,348 of 1,919,136 non-representative rows (0.122%). Filtering on this field per occurrence therefore discards almost all non-representative copies. The content-level filter avoids this artifact but does not require every occurrence to have the canonical filename.
 
-## Validation and limitations
-
-The original 13,000-hash SQLite pilot was reproduced using Parquet and DuckDB with the same manifest (SHA-256 `2841631bd2206eb0fc4cf37a3c2be7b30ea2571b1fa791269f4b1ba50302e5ce`). Both runs agree on 29,786 occurrences, 11,841 repositories, 23,413 links, 2,854 reused contents, and cross/same/uncertain counts 1,681/520/653; repository-removal and complete-metadata results also agree. The pilot is implementation validation only, not the final study population. See [pilot summary](out_pilot_validation/summary.json).
+## Limitations
 
 Exact hashes measure identical files, not semantic similarity, entire skill bundles, actual execution or intentional transfer. Repository primary language is a proxy, not the language of the skill itself. Missing metadata, repository concentration, owner/fork relationships, noncanonical skill locations, and GitHub indexing/snapshot coverage limit generalization. The null assumes exchangeability of known labels and does not identify causal effects. No qualitative/manual audit is claimed.
 
@@ -144,8 +142,6 @@ py -3.12 -m venv .venv
 
 Use fresh output directories; scripts refuse to overwrite nonempty directories. `repro_primary` regenerates `out/` and `repro_extended` regenerates `out_extended/`. Machine-specific elapsed times and rendered image bytes may differ. The primary script saves descriptive results before randomization; require a completed summary and the expected draw count before treating a run as final.
 
-The optional pilot check (the `--pilot-manifest` flag) requires the historical 13,000-content content-ID manifest, which is not included in this repository. It reproduces the earlier sample validation only and is not needed to reproduce the reported full-dataset results.
-
 To reproduce the front-matter diagnostic, run the following SQL in DuckDB from the repository root:
 
 ```sql
@@ -162,6 +158,4 @@ GROUP BY dedup_primary ORDER BY dedup_primary;
 
 - `out/`: `summary.json`, `classification.csv/png`, `complete_metadata.csv`, `language_pairs.csv/png`, `reach.csv`, `repository_sensitivity.csv/png`, `top_repositories.csv`, `randomization.csv`, `randomization_draws.csv`, `source_shards.csv`.
 - `out_extended/`: `extended_summary.json`, `population_sensitivity.csv`, `pair_sensitivity.csv`, `removal_randomization.csv`, `removal_randomization_draws.csv`, `randomization_distribution.png`.
-- `out_pilot_validation/summary.json`: validation only.
-
 Data citation: see the shared project README and the [GitSkills dataset card](https://huggingface.co/datasets/mvaccargiu/gitskills).

@@ -1,8 +1,6 @@
 # Shared full dataset
 
-All three research questions use the same full GitSkills snapshot. Do not use
-the former 13,000-content sample or independently sample content IDs for final
-analyses.
+All three research questions use the same full GitSkills snapshot.
 
 ## Source and scope
 
@@ -34,8 +32,4 @@ occurrences.
 
 RQ1's README documents source validation and expected row counts. Each RQ must
 record the actual input shards, filters, rows/contents/repositories included,
-and missing metadata handling. Do not mix the former sample results with
-full-dataset results.
-
-The former 13,000-content exploratory sample is not part of this repository and
-is not the shared dataset; do not use its results for final analyses.
+and missing metadata handling.

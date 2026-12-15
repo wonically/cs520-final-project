@@ -160,11 +160,6 @@ randomized baseline mean is 72.96% (*p* = 0.0002).
 With 9,999 draws, the two-sided Monte Carlo *p*-value has a minimum attainable
 value of 0.0002. This is a simulation-resolution limit, not an exact probability.
 
-`rq2/out_pilot_validation/summary.json` records agreement between an earlier
-SQLite prototype and the DuckDB implementation on a 13,000-hash pilot. Its
-manifest is not included, so the pilot cannot be reproduced from this repository;
-these files document implementation validation and are not study results.
-
 ### RQ3 — predictors of reuse
 
 ```bash
@@ -264,8 +259,7 @@ Table 3 in the report lists predictor families; it is defined in
 │   ├── rq2_full_analysis.py
 │   ├── rq2_full_extended.py
 │   ├── out/                        baseline results
-│   ├── out_extended/               sensitivity results
-│   └── out_pilot_validation/       implementation-validation evidence
+│   └── out_extended/               sensitivity results
 └── rq3/
     ├── README.md
     ├── requirements.txt
